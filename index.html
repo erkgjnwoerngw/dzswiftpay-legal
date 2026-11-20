@@ -310,6 +310,19 @@ body[dir="rtl"] .done .sent{letter-spacing:0;text-transform:none;font-size:13.5p
 .share:hover{background:rgba(110,231,160,.08)}
 .or{font-size:13.5px;color:var(--dim);margin:clamp(30px,6vw,42px) 0 0;font-weight:500}
 .reserve + .or + .dl{margin-top:14px}
+@media (max-width:520px){
+  .hero{padding-top:22px}
+  .pill{margin-bottom:16px}
+  h1{font-size:34px;margin-bottom:12px}
+  .lede{margin-bottom:0;font-size:14px;line-height:1.6}
+  .reserve{margin-top:18px}
+  .r-badge,.r-sub{display:none}
+  .r-head{font-size:21px;margin-bottom:14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{white-space:nowrap}
+  .count{margin-top:28px}
+}
 @media (max-width:480px){
   .grid2{grid-template-columns:1fr}
   .phone2{grid-template-columns:104px 1fr}
@@ -410,12 +423,6 @@ footer{
 
     <p class="lede" data-t="lede"></p>
 
-    <div class="count" id="count" role="timer">
-      <div class="cell"><div class="v" id="d">00</div><div class="k" data-t="days"></div></div>
-      <div class="cell"><div class="v" id="h">00</div><div class="k" data-t="hours"></div></div>
-      <div class="cell"><div class="v" id="m">00</div><div class="k" data-t="mins"></div></div>
-      <div class="cell"><div class="v" id="s">00</div><div class="k" data-t="secs"></div></div>
-    </div>
 
     <div class="reserve" id="reserve">
       <div class="r-badge" data-t="rBadge"></div>
@@ -459,7 +466,7 @@ footer{
           <input id="consent" type="checkbox">
           <span><span data-t="consentTxt"></span> <a href="privacy.html" target="_blank" rel="noopener" data-t="consentLink"></a></span>
         </label>
-        <button class="submit" type="submit" data-t="cta" disabled></button>
+        <button class="submit" type="submit" data-t="cta"></button>
         <p class="reassure" data-t="reassure"></p>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
@@ -472,6 +479,13 @@ footer{
         <p data-t="doneP"></p>
         <a class="share" id="share" href="#" target="_blank" rel="noopener" data-t="share"></a>
       </div>
+    </div>
+
+    <div class="count" id="count" role="timer">
+      <div class="cell"><div class="v" id="d">00</div><div class="k" data-t="days"></div></div>
+      <div class="cell"><div class="v" id="h">00</div><div class="k" data-t="hours"></div></div>
+      <div class="cell"><div class="v" id="m">00</div><div class="k" data-t="mins"></div></div>
+      <div class="cell"><div class="v" id="s">00</div><div class="k" data-t="secs"></div></div>
     </div>
 
     <p class="or" data-t="orBeta"></p>
@@ -538,7 +552,7 @@ footer{
 /* ================================================================
    CONFIG — edit these three lines, nothing else.
    ================================================================ */
-var LAUNCH_DATE   = "2026-12-01T09:00:00+01:00";   // countdown target, Algiers time
+var LAUNCH_DATE   = "";   // countdown switched off (empty = hidden). To bring it back, put a date like "2026-12-01T09:00:00+01:00"
 var SUPABASE_URL  = "https://xkudmlkfrtucgrrolbdl.supabase.co";
 var SUPABASE_ANON = "sb_publishable_pzbKAXvCYyf_Hiz6Vk26QQ_4vMaI1yO";
 var SHOW_COUNT_FROM = 250;   // signup counter stays hidden below this
@@ -550,9 +564,9 @@ var T = {
     dir:"ltr",
     tagline:"Portefeuille numérique · Algérie",
     badge:"Bêta — 2026",
-    pill:"Bientôt disponible",
+    pill:"Bêta ouverte · argent fictif",
     h1a:"Envoyez de l'argent", h1b:"en une seconde", h1c:"en Algérie",
-    lede:"Raoufi est un portefeuille algérien pour envoyer et recevoir de l'argent instantanément, par @nom ou par QR code. Réservez votre @nom avant le lancement, ou testez la bêta dès maintenant.",
+    lede:"Par @nom ou QR code. Réservez votre @nom en 10 secondes.",
     days:"Jours", hours:"Heures", mins:"Minutes", secs:"Secondes",
     emailPh:"Email", phonePh:"Téléphone", namePh:"Nom complet", tagPh:"votrenom", ccLabel:"Indicatif pays",
     rBadge:"Membres fondateurs", rHead:"Réservez votre @nom avant le lancement.",
@@ -592,9 +606,9 @@ var T = {
     dir:"rtl",
     tagline:"محفظة رقمية · الجزائر",
     badge:"نسخة تجريبية — 2026",
-    pill:"قريباً",
+    pill:"بيتا مفتوحة · دراهم وهمية",
     h1a:"صيفط الدراهم", h1b:"في ثانية", h1c:"في الجزائر",
-    lede:"راوفي محفظة جزائرية باش تصيفط وتستقبل الدراهم دغيا، بـ@الاسم ولا بكود QR. احجز @الاسم تاعك قبل الإطلاق، ولا جرّب النسخة التجريبية دوكا.",
+    lede:"بـ@الاسم ولا بكود QR. احجز @الاسم تاعك في 10 ثواني.",
     days:"يوم", hours:"ساعة", mins:"دقيقة", secs:"ثانية",
     emailPh:"الإيميل", phonePh:"رقم الهاتف", namePh:"الاسم الكامل", tagPh:"اسمك", ccLabel:"رمز البلد",
     rBadge:"الأعضاء المؤسسين", rHead:"احجز @الاسم تاعك قبل الإطلاق.",
@@ -634,11 +648,11 @@ var T = {
     dir:"ltr",
     tagline:"Digital wallet · Algeria",
     badge:"Beta — 2026",
-    pill:"Coming soon",
+    pill:"Open beta · test money",
     h1a:"Send money", h1b:"in one second", h1c:"in Algeria",
-    lede:"Raoufi is an Algerian wallet for sending and receiving money instantly, by @name or QR code. Reserve your @name before launch, or try the beta now.",
+    lede:"By @name or QR code. Reserve your @name in 10 seconds.",
     days:"Days", hours:"Hours", mins:"Minutes", secs:"Seconds",
-    emailPh:"Email", phonePh:"Phone number", namePh:"Full name", tagPh:"yourname", ccLabel:"Country code",
+    emailPh:"Email", phonePh:"Phone", namePh:"Full name", tagPh:"yourname", ccLabel:"Country code",
     rBadge:"Founding members", rHead:"Reserve your @name before launch.",
     rSub:"Your @name is your address for receiving money on Raoufi. It's free, and each @name exists only once.",
     cta:"Reserve my @name",
@@ -704,8 +718,9 @@ document.querySelectorAll(".langs button").forEach(function(b){
 });
 (function(){
   var saved=null;try{saved=localStorage.getItem("raoufi-lang");}catch(e){}
+  var bl=((navigator.userAgent||"").match(/ByteLocale\/([a-z]{2})/)||[])[1];
   var nav=(navigator.language||"fr").slice(0,2);
-  apply(saved||(T[nav]?nav:"fr"));
+  apply(saved||(T[bl]?bl:(T[nav]?nav:"fr")));
 })();
 
 /* download buttons */
@@ -827,7 +842,6 @@ tagEl.addEventListener("input",checkTag);
 function mark(el,bad){el.classList.toggle("bad",!!bad);}
 var consentEl=document.getElementById("consent");
 consentEl.addEventListener("change",function(){
-  form.querySelector("button.submit").disabled=!consentEl.checked;
   consentEl.parentNode.classList.remove("bad");
 });
 
@@ -856,7 +870,7 @@ form.addEventListener("submit",function(e){
 
   btn.disabled=true;msgEl.textContent=t.sending;
   rpc("reserve_tag",{
-    p_full_name:name,p_email:email,p_phone:phone,p_tag:tag,
+    p_full_name:name||null,p_email:email,p_phone:phone||null,p_tag:tag,
     p_locale:lang,p_source:new URLSearchParams(location.search).get("src")||"site",
     p_country_code:cc,p_consent:true
   }).then(function(res){
