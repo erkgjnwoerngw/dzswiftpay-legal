@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payer avec Raoufi</title>
+<meta name="description" content="Paie en une seconde avec Raoufi, par @nom.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04120B">
+<meta property="og:title" content="Paie en 1 seconde avec Raoufi">
+<meta property="og:description" content="Ouvre le lien pour payer par @nom, sans RIB.">
+<meta property="og:url" content="https://raoufi.app/pay/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#04120B;--mint:#6EE7A0;--mint-2:#34D399;--red:#D21034;
+  --fg:#EAF3ED;--dim:#9DB3A6;--faint:rgba(234,243,237,.12);--card:rgba(255,255,255,.035);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  background:
+    radial-gradient(120% 62% at 50% -8%, rgba(47,107,62,.62) 0%, rgba(11,58,34,.36) 38%, rgba(4,18,11,0) 74%),
+    linear-gradient(180deg,#0A2C1B 0%,#061B10 32%,var(--black) 62%);
+  background-color:var(--black);color:var(--fg);
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);
+}
+body[dir="rtl"]{font-family:"Tajawal","Poppins",system-ui,sans-serif}
+.top{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:3px;text-decoration:none;color:var(--fg);font-weight:800;font-size:20px;letter-spacing:-.4px}
+.brand i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:1px solid var(--faint);color:var(--dim);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--black);background:var(--mint);border-color:var(--mint)}
+main{width:100%;max-width:420px;margin-top:40px;flex:1}
+.card{background:var(--card);border:1px solid var(--faint);border-radius:20px;padding:28px 22px;text-align:center}
+.avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(110,231,160,.12);border:1px solid rgba(110,231,160,.35);color:var(--mint);font-size:26px;font-weight:700}
+.who{margin:0;font-size:15px;color:var(--dim)}
+.tag{margin:4px 0 0;font-size:22px;font-weight:700;word-break:break-all}
+.amount{margin:18px 0 0;font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--fg)}
+.amount small{font-size:18px;font-weight:600;color:var(--dim);margin-inline-start:6px}
+.note{margin:8px 0 0;font-size:14px;color:var(--dim);word-break:break-word}
+.btn{display:block;width:100%;margin-top:24px;padding:16px;border-radius:14px;border:0;background:var(--mint);color:var(--black);font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:active{transform:scale(.99)}
+.safe{margin:12px 0 0;font-size:12px;color:var(--dim)}
+.alt{margin-top:18px;padding:20px 22px;border:1px dashed rgba(110,231,160,.35);border-radius:16px;text-align:center}
+.alt p{margin:0;font-size:14px;color:var(--fg)}
+.alt a{display:inline-block;margin-top:12px;color:var(--mint);font-weight:600;text-decoration:none}
+.err{text-align:center;color:var(--dim)}
+footer{margin-top:28px;font-size:11px;color:rgba(157,179,166,.7);text-align:center;max-width:420px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="/?src=paylink">Raoufi<i></i></a>
+  <div class="langs" role="group" aria-label="Langue">
+    <button type="button" data-l="fr">FR</button>
+    <button type="button" data-l="ar">ع</button>
+    <button type="button" data-l="en">EN</button>
+  </div>
+</div>
+
+<main>
+  <section class="card" id="ok" hidden>
+    <div class="avatar" id="initial" aria-hidden="true"></div>
+    <p class="who" id="lead"></p>
+    <p class="tag" id="tag"></p>
+    <p class="amount" id="amount" hidden></p>
+    <p class="note" id="note" hidden></p>
+    <a class="btn" id="open" href="#"></a>
+    <p class="safe" id="safe"></p>
+  </section>
+
+  <section class="alt" id="alt" hidden>
+    <p id="altText"></p>
+    <a id="altLink" href="/?src=paylink"></a>
+  </section>
+
+  <section class="card err" id="bad" hidden>
+    <p id="badText"></p>
+    <a class="btn" href="/?src=paylink" id="badLink"></a>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script>
+(function(){
+  var T = {
+    fr:{
+      leadReq:"te demande", leadPay:"Payer",
+      open:"Ouvrir dans Raoufi",
+      safe:"Rien n'est envoyé sans ta confirmation (PIN ou Face ID).",
+      alt:"Pas encore Raoufi ? Réserve ton @nom avant le lancement.",
+      altLink:"Réserver mon @nom →",
+      bad:"Ce lien de paiement n'est pas valide.",
+      badLink:"Découvrir Raoufi",
+      foot:"Raoufi est en bêta : les transferts utilisent de l'argent fictif.",
+      cur:"DA", title:"Payer avec Raoufi"
+    },
+    ar:{
+      leadReq:"يطلب منك", leadPay:"ادفع لـ",
+      open:"افتح في Raoufi",
+      safe:"لا شيء يُرسل بدون تأكيدك (الرمز السري أو Face ID).",
+      alt:"ما عندكش Raoufi؟ احجز @nom تاعك قبل الإطلاق.",
+      altLink:"← احجز @nom تاعي",
+      bad:"رابط الدفع هذا غير صالح.",
+      badLink:"اكتشف Raoufi",
+      foot:"Raoufi في مرحلة تجريبية: التحويلات بأموال تجريبية.",
+      cur:"دج", title:"ادفع مع Raoufi"
+    },
+    en:{
+      leadReq:"is requesting", leadPay:"Pay",
+      open:"Open in Raoufi",
+      safe:"Nothing is sent without your confirmation (PIN or Face ID).",
+      alt:"Not on Raoufi yet? Reserve your @name before launch.",
+      altLink:"Reserve my @name →",
+      bad:"This payment link isn't valid.",
+      badLink:"Discover Raoufi",
+      foot:"Raoufi is in beta: transfers use test money.",
+      cur:"DZD", title:"Pay with Raoufi"
+    }
+  };
+
+  var q = new URLSearchParams(location.search);
+  var to = (q.get("to")||"").trim().replace(/^@/,"").toLowerCase();
+  var m = (q.get("m")||"").trim();
+  var note = (q.get("note")||"").trim().slice(0,60);
+  var validTag = /^[a-z0-9._-]{2,30}$/.test(to);
+  var amt = /^[0-9]{1,9}$/.test(m) && parseInt(m,10) > 0 ? parseInt(m,10) : null;
+
+  var saved = null;
+  try{ saved = localStorage.getItem("raoufi_lang"); }catch(e){}
+  var nl = (navigator.language||"").slice(0,2);
+  var lang = (saved && T[saved]) ? saved : (T[nl] ? nl : "fr");
+
+  var deep = "dzswiftpay://pay?to=" + encodeURIComponent(to) +
+             (amt ? "&m=" + amt : "") +
+             (note ? "&note=" + encodeURIComponent(note) : "");
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+
+  function render(){
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.body.dir = lang==="ar" ? "rtl" : "ltr";
+    document.title = t.title;
+    document.querySelectorAll(".langs button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-l")===lang ? "true":"false");
+    });
+    $("foot").textContent = t.foot;
+
+    if(!validTag){
+      $("ok").hidden = true; $("alt").hidden = true; $("bad").hidden = false;
+      $("badText").textContent = t.bad; $("badLink").textContent = t.badLink;
+      return;
+    }
+    $("bad").hidden = true; $("ok").hidden = false; $("alt").hidden = false;
+    $("initial").textContent = to.charAt(0).toUpperCase();
+    $("tag").textContent = "";
+    var b0 = document.createElement("bdi"); b0.textContent = "@" + to; $("tag").appendChild(b0);
+    if(amt){
+      $("lead").textContent = "";
+      $("lead").hidden = true;
+      $("tag").textContent = "";
+      var bd = document.createElement("bdi"); bd.textContent = "@" + to;
+      $("tag").appendChild(bd); $("tag").appendChild(document.createTextNode(" " + t.leadReq));
+      $("amount").hidden = false;
+      $("amount").innerHTML = "";
+      $("amount").appendChild(document.createTextNode(fmt(amt)));
+      var s = document.createElement("small"); s.textContent = t.cur; $("amount").appendChild(s);
+    } else {
+      $("lead").hidden = false;
+      $("lead").textContent = t.leadPay;
+      $("amount").hidden = true;
+    }
+    if(note){ $("note").hidden = false; $("note").textContent = "« " + note + " »"; } else { $("note").hidden = true; }
+    $("open").textContent = t.open;
+    $("open").setAttribute("href", deep);
+    $("safe").textContent = t.safe;
+    $("altText").textContent = t.alt;
+    $("altLink").textContent = t.altLink;
+  }
+
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      lang = b.getAttribute("data-l");
+      try{ localStorage.setItem("raoufi_lang", lang); }catch(e){}
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
